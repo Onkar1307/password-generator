@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .password-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f1f1f1;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 20px;
+      font-size: 16px;
+      font-weight: bold;
+      word-break: break-all;
+    }
+
+    .password-box span {
+      flex: 1;
+      text-align: left;
+      color: #555;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .generate-btn {
+      background: #4facfe;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .generate-btn:hover {
+      background: #00c6ff;
+    }
+
+    .copy-btn {
+      background: #ddd;
+      color: #333;
+    }
+
+    .copy-btn:hover {
+      background: #bbb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔑 Password Generator</h2>
+    <div class="password-box">
+      <span id="password">Click Generate</span>
+    </div>
+    <button class="generate-btn" onclick="generatePassword()">Generate Password</button><br>
+    <button class="copy-btn" onclick="copyPassword()">Copy</button>
+  </div>
+
+  <script>
+    function generatePassword() {
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
+      let password = "";
+      for (let i = 0; i < 12; i++) {
+        const randomIndex = Math.floor(Math.random() * chars.length);
+        password += chars[randomIndex];
+      }
+      document.getElementById("password").innerText = password;
+    }
+
+    function copyPassword() {
+      const passwordText = document.getElementById("password").innerText;
+      if (passwordText === "Click Generate") {
+        alert("Please generate a password first!");
+        return;
+      }
+      navigator.clipboard.writeText(passwordText);
+      alert("Password copied to clipboard!");
+    }
+  </script>
+</body>
+</html>
